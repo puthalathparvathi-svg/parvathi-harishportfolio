@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parvathi Harish M | HR & Marketing Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f2942;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+      --warm: #d97706;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.06), 0 4px 10px -2px rgba(15, 41, 66, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #0f766e;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--primary);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #163b5e;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Profile Portrait Frame */
+    .profile-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .profile-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(165deg, #e0f2fe 0%, #ccfbf1 55%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.25rem 1rem 0;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .profile-card img {
+      width: 100%;
+      max-height: 390px;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      filter: drop-shadow(0 8px 16px rgba(15, 41, 66, 0.12));
+    }
+
+    /* Snapshot Strip */
+    .snapshot-bar {
+      max-width: 1100px;
+      margin: 0 auto 1rem;
+      padding: 0 1.5rem;
+    }
+
+    .snapshot-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.75rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .snapshot-item span {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .snapshot-item strong {
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Experience & Education Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.2rem 0;
+    }
+
+    .timeline-org {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-list {
+      padding-left: 1.1rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .timeline-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Projects & Case Studies */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--warm);
+      background: #fef3c7;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .proof-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .proof-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Certifications */
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cert-issuer {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .cert-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .pill {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #f8fafc;
+      margin-top: 3rem;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-inner p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-pill {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .contact-pill:hover {
+      background: var(--accent);
+    }
+
+    /* Modal for Certificate / Image Preview */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 780px;
+      width: 100%;
+      padding: 1.5rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      max-height: 72vh;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      object-fit: contain;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .profile-wrapper {
+        order: -1;
+      }
+      .profile-card {
+        max-width: 280px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Parvathi<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience & Education</a></li>
+        <li><a href="#projects">Projects & Cases</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <span class="badge">Open to HR & Marketing Opportunities</span>
+      <h1>Parvathi Harish M</h1>
+      <div class="hero-subtitle">Aspiring Human Resources & Marketing Professional</div>
+      <p>
+        Detail-oriented MBA candidate with a commerce foundation and hands-on experience in digital marketing, content strategy, marketing analytics, and people coordination. Passionate about building engaging employer brands, driving talent engagement, and turning audience insights into measurable brand growth.
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary">Explore Projects & Cases</a>
+        <a href="https://linkedin.com/in/parvathi-harish-m" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn Profile</a>
+        <a href="mailto:puthalathparvathi@gmail.com" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="profile-wrapper">
+      <div class="profile-card">
+        <img src="profile.png" alt="Parvathi Harish M" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Snapshot Strip -->
+  <div class="snapshot-bar">
+    <div class="snapshot-grid">
+      <div class="snapshot-item">
+        <span>Current Program</span>
+        <strong>MBA (Pursuing) — LPU</strong>
+      </div>
+      <div class="snapshot-item">
+        <span>Specialization Focus</span>
+        <strong>HR & Marketing</strong>
+      </div>
+      <div class="snapshot-item">
+        <span>Undergraduate</span>
+        <strong>B.Com Finance (7.8 CGPA)</strong>
+      </div>
+      <div class="snapshot-item">
+        <span>Internship</span>
+        <strong>5 Months — Digital Marketing</strong>
+      </div>
+      <div class="snapshot-item">
+        <span>Location</span>
+        <strong>Calicut, Kerala</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience & Education -->
+  <section id="experience">
+    <div class="section-header">
+      <h2>Experience, Leadership & Education</h2>
+      <p>Practical industry exposure, campus leadership roles, and academic background.</p>
+    </div>
+
+    <div class="two-col">
+      <!-- Experience & Leadership -->
+      <div class="card">
+        <h3 style="margin-bottom: 1.25rem; color: var(--primary);">Experience & Campus Leadership</h3>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Aug 2023 – Dec 2023 (5 Months)</div>
+          <div class="timeline-title">Digital Marketing Intern</div>
+          <div class="timeline-org">Networkz Systems, Kozhikode</div>
+          <ul class="timeline-list">
+            <li>Executed multi-channel digital marketing campaigns and audience engagement initiatives.</li>
+            <li>Assisted in planning online brand visibility, content creation, and campaign performance tracking.</li>
+          </ul>
+          <button class="proof-link" style="margin-top: 0.5rem;" onclick="openModal('Internship Certificate — Networkz Systems', 'marketing.jpg.jpeg')">
+            View Internship Certificate →
+          </button>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Leadership & Extracurriculars</div>
+          <div class="timeline-title">Dance Club Convener</div>
+          <div class="timeline-org">Providence Women's College (Autonomous)</div>
+          <ul class="timeline-list">
+            <li>Coordinated team activities, scheduling, rehearsals, and stage performances while fostering team collaboration.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Event Coordination</div>
+          <div class="timeline-title">Management Fest Organizer</div>
+          <div class="timeline-org">College Management Fest</div>
+          <ul class="timeline-list">
+            <li>Planned and organized management events, coordinating across cross-functional student teams for smooth execution.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="card">
+        <h3 style="margin-bottom: 1.25rem; color: var(--primary);">Academic Background</h3>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Currently Pursuing</div>
+          <div class="timeline-title">Master of Business Administration (MBA)</div>
+          <div class="timeline-org">Lovely Professional University (LPU), Phagwara</div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+            Focusing on Human Resource Management, Brand & Content Strategy, and Business Analytics.
+          </p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">2023 – 2026</div>
+          <div class="timeline-title">Bachelor of Commerce (B.Com) — Finance</div>
+          <div class="timeline-org">Providence Women's College (Autonomous), Calicut University</div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
+            Graduated with <strong>7.8 / 10 CGPA</strong>. Built a strong foundation in business operations, financial analysis, and organizational management.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects & Case Studies -->
+  <section id="projects">
+    <div class="section-header">
+      <h2>Projects & Strategic Case Studies</h2>
+      <p>Applied marketing pitches, business strategy competitions, and HR workshops.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterItems('all', this)">All Highlights</button>
+      <button class="filter-btn" onclick="filterItems('marketing', this)">Marketing & Branding</button>
+      <button class="filter-btn" onclick="filterItems('hr', this)">HR & People</button>
+      <button class="filter-btn" onclick="filterItems('strategy', this)">Strategy & Analytics</button>
+    </div>
+
+    <div class="grid-3">
+      <!-- Naturals Case Study -->
+      <div class="card filter-item" data-category="marketing strategy">
+        <span class="project-tag">Case Study Competition</span>
+        <h3>Naturals Bridal Growth Strategy</h3>
+        <p>
+          Developed a 12-slide expansion model addressing unverified bridal artist bookings. Proposed a tiered, salon-first bridal platform leveraging 1,000+ salons with verified artists, escrow trust, and a ₹3.5 Cr gated 3-city pilot targeting EBITDA breakeven by Year 3.
+        </p>
+        <button class="proof-link" onclick="openModal('Naturals Case Study Submission', 'case study.jpg.jpeg')">
+          View Case Summary →
+        </button>
+      </div>
+
+      <!-- Brand Sell Project -->
+      <div class="card filter-item" data-category="marketing">
+        <span class="project-tag">Experiential Marketing</span>
+        <h3>Brand Sell — Live Product Pitch & Selling</h3>
+        <p>
+          Participated in a hands-on personal selling and brand positioning challenge. Practiced customer needs discovery, value proposition framing, objection handling, and direct consumer conversion.
+        </p>
+        <button class="proof-link" onclick="openModal('Brand Sell Activity', 'brand sell.jpg.jpg')">
+          View Event Highlight →
+        </button>
+      </div>
+
+      <!-- Bajaj Finserv HR Workshop -->
+      <div class="card filter-item" data-category="hr">
+        <span class="project-tag">HR & Industry Workshop</span>
+        <h3>HR Workshop — Banking, Finance & Insurance</h3>
+        <p>
+          Completed an industry-led HR workshop under the Certificate Programme in Banking, Finance and Insurance by Bajaj Finserv Limited, covering talent readiness, workplace communication, and corporate HR practices.
+        </p>
+        <button class="proof-link" onclick="openModal('Bajaj Finserv HR Workshop Certificate', 'finserv.jpg.jpeg')">
+          View Certificate →
+        </button>
+      </div>
+
+      <!-- IIM Calcutta E-Cell Business Analytics -->
+      <div class="card filter-item" data-category="strategy">
+        <span class="project-tag">B-Plan & Analytics Workshop</span>
+        <h3>Business Analytics Training (IIM Calcutta E-Cell)</h3>
+        <p>
+          Completed a 3-day intensive offline training program organized by Providence Women's College in association with B-Plan Championship Makeintern and E-Cell IIM Calcutta (Aug 2024).
+        </p>
+        <button class="proof-link" onclick="openModal('E-Cell IIM Calcutta & Makeintern Certificate', 'business analytics iim.jpg.jpeg')">
+          View Certificate →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications">
+    <div class="section-header">
+      <h2>Certifications & Professional Training</h2>
+      <p>Verified credentials across Human Resources, Content Strategy, and Analytics.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card cert-card">
+        <div>
+          <div class="cert-issuer">LinkedIn Learning • HRCI Recertification Provider</div>
+          <h3>HR Foundations: Core Human Resources</h3>
+          <div class="cert-meta">Completed Nov 2026 • ID: e8fc85bf7c31</div>
+        </div>
+        <button class="proof-link" onclick="openModal('HR Foundations: Core Human Resources', 'hr fundation.jpg.jpeg')">
+          View Certificate →
+        </button>
+      </div>
+
+      <div class="card cert-card">
+        <div>
+          <div class="cert-issuer">LinkedIn Learning • IIBA Endorsed</div>
+          <h3>Marketing Analytics Foundations</h3>
+          <div class="cert-meta">Completed Nov 2026 • ID: a74ceca383ce</div>
+        </div>
+        <button class="proof-link" onclick="openModal('Marketing Analytics Foundations', 'marketing analytics.jpg.jpeg')">
+          View Certificate →
+        </button>
+      </div>
+
+      <div class="card cert-card">
+        <div>
+          <div class="cert-issuer">LinkedIn Learning</div>
+          <h3>Strategic Content Marketing: Attract, Engage, and Retain</h3>
+          <div class="cert-meta">Completed Nov 2026 • ID: c830fdb81e2d</div>
+        </div>
+        <button class="proof-link" onclick="openModal('Strategic Content Marketing', 'strategic conttent marketing.jpg.jpeg')">
+          View Certificate →
+        </button>
+      </div>
+
+      <div class="card cert-card">
+        <div>
+          <div class="cert-issuer">LinkedIn Learning • IIBA Endorsed</div>
+          <h3>Business Analytics Foundations: Descriptive, Exploratory, and Explanatory</h3>
+          <div class="cert-meta">Completed Nov 2026 • ID: da1b272015ea</div>
+        </div>
+        <button class="proof-link" onclick="openModal('Business Analytics Foundations', 'business analytics.jpg.jpeg')">
+          View Certificate →
+        </button>
+      </div>
+
+      <div class="card cert-card">
+        <div>
+          <div class="cert-issuer">E-Cell IIM Calcutta & Makeintern</div>
+          <h3>3-Day Offline Training Program on Business Analytics</h3>
+          <div class="cert-meta">Aug 2024 • Providence Women's College</div>
+        </div>
+        <button class="proof-link" onclick="openModal('Business Analytics Training Program', 'business analytics iim.jpg.jpeg')">
+          View Certificate →
+        </button>
+      </div>
+
+      <div class="card cert-card">
+        <div>
+          <div class="cert-issuer">Bajaj Finserv Limited</div>
+          <h3>HR Workshop (Certificate Programme in Banking, Finance & Insurance)</h3>
+          <div class="cert-meta">Credential ID: BFSA69915</div>
+        </div>
+        <button class="proof-link" onclick="openModal('Bajaj Finserv HR Workshop', 'finserv.jpg.jpeg')">
+          View Certificate →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-header">
+      <h2>Skills & Competencies</h2>
+      <p>Core functional capabilities, analytical tools, and interpersonal strengths.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="card">
+        <h3>HR & People Operations</h3>
+        <div class="skill-pills">
+          <span class="pill">Core Human Resources</span>
+          <span class="pill">Talent Engagement</span>
+          <span class="pill">Event & Team Coordination</span>
+          <span class="pill">Cross-Functional Collaboration</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Marketing & Brand Strategy</h3>
+        <div class="skill-pills">
+          <span class="pill">Digital Marketing</span>
+          <span class="pill">Content Strategy</span>
+          <span class="pill">Customer Engagement</span>
+          <span class="pill">Campaign Execution</span>
+          <span class="pill">Marketing Analytics</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Tools & Analytical Skills</h3>
+        <div class="skill-pills">
+          <span class="pill">Microsoft Excel</span>
+          <span class="pill">Microsoft PowerPoint</span>
+          <span class="pill">Microsoft Word</span>
+          <span class="pill">Business Analytics</span>
+          <span class="pill">Financial Analysis</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Languages & Core Strengths</h3>
+        <div class="skill-pills">
+          <span class="pill">English</span>
+          <span class="pill">Malayalam</span>
+          <span class="pill">Tamil</span>
+          <span class="pill">Leadership</span>
+          <span class="pill">Problem-Solving</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <h2>Let's Connect</h2>
+        <p>Available for HR & Marketing internships, live projects, and full-time roles.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:puthalathparvathi@gmail.com" class="contact-pill">puthalathparvathi@gmail.com</a>
+        <a href="tel:+917306774345" class="contact-pill">+91 73067 74345</a>
+        <a href="https://linkedin.com/in/parvathi-harish-m" target="_blank" rel="noopener" class="contact-pill">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Credential Modal -->
+  <div id="proofModal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3 id="modalTitle" style="color: var(--primary); font-size: 1.1rem;"></h3>
+      <img id="modalImage" src="" alt="Credential Proof" />
+    </div>
+  </div>
+
+  <script>
+    function filterItems(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.filter-item').forEach(item => {
+        const categories = item.getAttribute('data-category');
+        if (category === 'all' || categories.includes(category)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function openModal(title, imgSrc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalImage').src = imgSrc;
+      document.getElementById('proofModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('proofModal').classList.remove('open');
+      document.getElementById('modalImage').src = '';
+    }
+  </script>
+</body>
+</html>
